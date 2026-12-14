@@ -221,6 +221,8 @@ body.bloqueado { overflow: hidden; }
 .entrada.abierta .toca-aviso { animation: none; opacity: 0; }
 
 /* ---------- NOMBRE DEL INVITADO ---------- */
+/* Oculto en el sobre: el nombre solo aparece en "Confirma tu asistencia" */
+.entrada .invitado { display: none; }
 .invitado {
   position: absolute;
   left: 0;
