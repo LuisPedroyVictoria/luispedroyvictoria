@@ -232,7 +232,10 @@ if (para) {
 }
 
 // Si ya respondió antes desde este celular, se lo recordamos
-const yaRespondio = localStorage.getItem("respuestaBoda");
+// Se recuerda la respuesta POR FAMILIA (cada link tiene la suya)
+const CLAVE_RESPUESTA = "respuestaBoda_" + (para || "sin-nombre");
+let yaRespondio = null;
+try { yaRespondio = localStorage.getItem(CLAVE_RESPUESTA); } catch (e) {}
 if (yaRespondio) mostrarRespuesta(yaRespondio, false);
 
 btnSi.addEventListener("click", () => enviarRespuesta("Sí"));
@@ -253,7 +256,7 @@ function enviarRespuesta(respuesta) {
 
   guardar
     .then(() => {
-      try { localStorage.setItem("respuestaBoda", respuesta); } catch (e) {}
+      try { localStorage.setItem(CLAVE_RESPUESTA, respuesta); } catch (e) {}
       mostrarRespuesta(respuesta, true);
     })
     .catch(() => {
