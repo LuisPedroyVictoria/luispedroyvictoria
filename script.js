@@ -223,7 +223,8 @@ const coBotones = document.getElementById("coBotones");
 
 // Saludo personalizado con el nombre del link (?para=Familia López&personas=4)
 if (para) {
-  document.getElementById("coSaludo").textContent = para + ", hemos reservado para ustedes";
+  document.getElementById("coSaludo").textContent =
+    para + (personas === "1" ? ", hemos reservado para ti" : ", hemos reservado para ustedes");
   if (personas) {
     document.getElementById("coLugares").textContent =
       personas + (personas === "1" ? " lugar" : " lugares");
