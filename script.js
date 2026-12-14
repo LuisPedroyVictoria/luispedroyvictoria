@@ -19,24 +19,7 @@ document.body.classList.add("bloqueado");
 const parametros = new URLSearchParams(window.location.search);
 const para = parametros.get("para");
 const personas = parametros.get("personas");
-if (para) document.getElementById("nombreInvitado").textContent = para;
-if (personas) {
-  document.getElementById("personasInvitado").textContent =
-    personas + (personas === "1" ? " Persona" : " Personas");
-}
-
-// Letras del nombre aparecen una por una
-document.querySelectorAll(".invitado p").forEach((p, fila) => {
-  const texto = p.textContent;
-  p.textContent = "";
-  [...texto].forEach((caracter, i) => {
-    const s = document.createElement("span");
-    s.className = "letra";
-    s.textContent = caracter === " " ? "\u00A0" : caracter;
-    s.style.animationDelay = (1.8 + fila * 0.5 + i * 0.05) + "s";
-    p.appendChild(s);
-  });
-});
+// (El nombre ya no se muestra en el sobre; solo en "Confirma tu asistencia")
 
 // Textos de la portada de papel: letra por letra
 document.querySelectorAll(".escribir").forEach((el) => {
