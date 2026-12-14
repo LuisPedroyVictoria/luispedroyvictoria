@@ -194,9 +194,9 @@ menuMapa.querySelector(".menu-fondo").addEventListener("click", cerrarMenuMapa);
 document.querySelectorAll(".opcion").forEach((o) => o.addEventListener("click", cerrarMenuMapa));
 
 // =========================================
-// 10. CUENTA REGRESIVA (sábado 6 de febrero de 2027, 4:00 p. m. hora de Guatemala)
+// 10. CUENTA REGRESIVA (sábado 6 de febrero de 2027, 6:00 p. m. hora de Guatemala)
 // =========================================
-const FECHA_BODA = new Date("2027-02-06T16:00:00-06:00");
+const FECHA_BODA = new Date("2027-02-06T18:00:00-06:00");
 const cuDias  = document.getElementById("cuDias");
 const cuHoras = document.getElementById("cuHoras");
 const cuMin   = document.getElementById("cuMin");
